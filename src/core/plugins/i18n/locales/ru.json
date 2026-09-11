@@ -100,7 +100,7 @@
     }
   },
   "FOOTER": {
-    "COPYRIGHT": "Вы используете бесплатную и открытую версию LinShare™, разработанную Linagora © 2009–2025. Внесите вклад в исследование и разработку продукта, вступив в сообщество компании."
+    "COPYRIGHT": "Вы используете бесплатную и открытую версию LinShare™, разработанную Linagora © 2009–2026. Внесите вклад в исследование и разработку продукта, вступив в сообщество компании."
   },
   "NAVIGATOR": {
     "CONFIGURATION": "Конфигурация",
@@ -1200,6 +1200,17 @@
         "PARAMETER": {
           "TITLE": "Состояние по умолчанию функции управления версиями файлов в новых рабочих группах",
           "BOOLEAN_DESCRIPTION": "Включить управление версиями файлов для новых рабочих групп"
+        }
+      },
+      "WORK_GROUP__DOCUMENT_EXPIRATION": {
+        "NAME": "Срок действия документов рабочей группы",
+        "DESCRIPTION": "Установите срок действия для новых загруженных или скопированных файлов в пространстве рабочей группы. По истечении этого срока файлы будут автоматически удалены.",
+        "ACTIVATION_POLICY": {
+          "DESCRIPTION": "Решает, будет ли истекать срок действия новых файлов",
+          "ENABLE_CHECKBOX_DESCRIPTION": "Разрешить истекать срок действия недавно загруженных файлов"
+        },
+        "PARAMETER": {
+          "TITLE": "Срок хранения недавно загруженных файлов"
         }
       },
       "MIME_TYPE": {
@@ -2456,6 +2467,74 @@
             "VIEWER": {
               "SENTENCE": "{authorName} изменил файл {resourceName} в рабочей группе {resourceNameVarious}.",
               "ACTION": "@:FILTERS_SELECT.ACTION.UPDATE"
+            }
+          },
+          "MOVE": {
+            "AUTHOR": {
+              "SENTENCE": "Вы переместили файл {resourceName} из рабочей группы {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            }
+          },
+          "EXPIRATION": {
+            "AUTHOR": {
+              "SENTENCE": "Файл {resourceName} был удален из рабочей группы {resourceNameVarious} в связи с истечением срока его действия.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            },
+            "VIEWER": {
+              "SENTENCE": "Файл {resourceName} пользователя {authorName} был удален из рабочей группы {resourceNameVarious} в связи с истечением срока его действия.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            }
+          }
+        },
+        "WORKGROUP_DOCUMENT_REVISION": {
+          "CREATE": {
+            "AUTHOR": {
+              "SENTENCE": "Версия файла {resourceName} была добавлена ​​в рабочую группу {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.UPLOAD_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "Версия файла {resourceName} была добавлена ​​в рабочую группу {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.UPLOAD_REVISION"
+            }
+          },
+          "DELETE": {
+            "AUTHOR": {
+              "SENTENCE": "Версия файла {resourceName} была удалена из рабочей группы {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "Версия файла {resourceName} была удалена из рабочей группы {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            }
+          },
+          "COPY_FROM_SHARED_SPACE": {
+            "AUTHOR": {
+              "SENTENCE": "Документ был восстановлен с использованием версии {resourceName}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.RESTORE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "Документ был восстановлен с использованием версии {resourceName}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.RESTORE_REVISION"
+            }
+          },
+          "DOWNLOAD": {
+            "AUTHOR": {
+              "SENTENCE": "Вы скачали версию {resourceName} из рабочей группы {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DOWNLOAD_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "{authorName} скачал(а) версию {resourceName} из рабочей группы {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DOWNLOAD_REVISION"
+            }
+          },
+          "EXPIRATION": {
+            "AUTHOR": {
+              "SENTENCE": "Версия файла {resourceName} была удалена из рабочей группы {resourceNameVarious} в связи с истечением срока действия файла.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "Версия файла {resourceName}, созданная пользователем {authorName}, была удалена из рабочей группы {resourceNameVarious} в связи с истечением срока действия файла.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
             }
           }
         },

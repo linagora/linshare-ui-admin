@@ -100,7 +100,7 @@
     }
   },
   "FOOTER": {
-    "COPYRIGHT": "Vous utilisez la version libre et gratuite de LinShare™, développé par Linagora © 2009–2025. Contribuez à la R&D du produit en souscrivant à une offre entreprise."
+    "COPYRIGHT": "Vous utilisez la version libre et gratuite de LinShare™, développé par Linagora © 2009–2026. Contribuez à la R&D du produit en souscrivant à une offre entreprise."
   },
   "NAVIGATOR": {
     "CONFIGURATION": "Configuration",
@@ -1203,6 +1203,17 @@
         "PARAMETER": {
           "TITLE": "État par défaut de la fonctionnalité de gestion des versions de fichiers sur les nouveaux groupes de travail",
           "BOOLEAN_DESCRIPTION": "Activer la gestion des versions de fichiers pour les nouveaux groupes de travail"
+        }
+      },
+      "WORK_GROUP__DOCUMENT_EXPIRATION": {
+        "NAME": "Expiration des documents du groupe de travail",
+        "DESCRIPTION": "Défini une date d'expiration pour les documents téléversé ou dupliqués dans l'espace du groupe de travail. Une fois expirés, les documents seront automatiquement supprimés.",
+        "ACTIVATION_POLICY": {
+          "DESCRIPTION": "Décide si les documents expireront",
+          "ENABLE_CHECKBOX_DESCRIPTION": "Autoriser l'expiration des documents"
+        },
+        "PARAMETER": {
+          "TITLE": "Période de conservation des documents"
         }
       },
       "MIME_TYPE": {
@@ -2471,6 +2482,74 @@
             "VIEWER": {
               "SENTENCE": "{authorName} a modifié le fichier : {resourceName} du Groupe de Travail {resourceNameVarious}.",
               "ACTION": "@:FILTERS_SELECT.ACTION.UPDATE"
+            }
+          },
+          "MOVE": {
+            "AUTHOR": {
+              "SENTENCE": "Vous avez déplacé le fichier : {resourceName} du Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            }
+          },
+          "EXPIRATION": {
+            "AUTHOR": {
+              "SENTENCE": "Le fichier {resourceName} a été retiré du groupe de travail {resourceNameVarious} car il a expiré.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            },
+            "VIEWER": {
+              "SENTENCE": "Le fichier {resourceName} de {authorName} a été retiré du groupe de travail {resourceNameVarious} car il a expiré.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            }
+          }
+        },
+        "WORKGROUP_DOCUMENT_REVISION": {
+          "CREATE": {
+            "AUTHOR": {
+              "SENTENCE": "Une version du fichier {resourceName} a été ajoutée dans le Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.UPLOAD_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "Une version du fichier {resourceName} a été ajoutée dans le Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.UPLOAD_REVISION"
+            }
+          },
+          "DELETE": {
+            "AUTHOR": {
+              "SENTENCE": "La version du fichier {resourceName} à été supprimée du Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "La version du fichier {resourceName} à été supprimée du Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            }
+          },
+          "COPY_FROM_SHARED_SPACE": {
+            "AUTHOR": {
+              "SENTENCE": "Le document à été restaurée à partir de {resourceName} ",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.RESTORE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "Le document à été restaurée à partir de {resourceName} ",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.RESTORE_REVISION"
+            }
+          },
+          "DOWNLOAD": {
+            "AUTHOR": {
+              "SENTENCE": "Vous avez téléchargé la version : {resourceName} du Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DOWNLOAD_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "{authorName} a téléchargé la version : {resourceName} du Groupe de Travail {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DOWNLOAD_REVISION"
+            }
+          },
+          "EXPIRATION": {
+            "AUTHOR": {
+              "SENTENCE": "La version du fichier {resourceName} a été retirée du groupe de travail {resourceNameVarious} car le fichier a expiré.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "La version du fichier {resourceName} de {authorName} a été retirée du groupe de travail {resourceNameVarious} car le fichier a expiré.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
             }
           }
         },

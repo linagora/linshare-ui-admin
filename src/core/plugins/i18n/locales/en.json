@@ -100,7 +100,7 @@
     }
   },
   "FOOTER": {
-    "COPYRIGHT": "You are using the Open Source and free version of LinShare™, powered by Linagora © 2009–2025. Contribute to LinShare R&D by subscribing to an Enterprise offer."
+    "COPYRIGHT": "You are using the Open Source and free version of LinShare™, powered by Linagora © 2009–2026. Contribute to LinShare R&D by subscribing to an Enterprise offer."
   },
   "NAVIGATOR": {
     "CONFIGURATION": "Configuration",
@@ -1204,6 +1204,17 @@
         "PARAMETER": {
           "TITLE": "Default state of file versioning feature on new workgroups",
           "BOOLEAN_DESCRIPTION": "Enable file versioning for new workgroups"
+        }
+      },
+      "WORK_GROUP__DOCUMENT_EXPIRATION": {
+        "NAME": "Workgroup document expiration",
+        "DESCRIPTION": "Set an expiration date on new uploaded or duplicated files in Workgroup's space. When expired, files will be automatically removed.",
+        "ACTIVATION_POLICY": {
+          "DESCRIPTION": "Decides whether new files will be expired",
+          "ENABLE_CHECKBOX_DESCRIPTION": "Allow newly uploaded files to expired"
+        },
+        "PARAMETER": {
+          "TITLE": "Retention period of newly uploaded files"
         }
       },
       "MIME_TYPE": {
@@ -2465,6 +2476,74 @@
             "VIEWER": {
               "SENTENCE": "{authorName} has edited the file : {resourceName} from the Workgroup {resourceNameVarious}.",
               "ACTION": "@:FILTERS_SELECT.ACTION.UPDATE"
+            }
+          },
+          "MOVE": {
+            "AUTHOR": {
+              "SENTENCE": "You have moved the file : {resourceName} away from the Workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            }
+          },
+          "EXPIRATION": {
+            "AUTHOR": {
+              "SENTENCE": "The file {resourceName} had been removed from the workgroup {resourceNameVarious} since the file has expired.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            },
+            "VIEWER": {
+              "SENTENCE": "{authorName}'s file {resourceName} had been removed from the workgroup {resourceNameVarious} since the file has expired.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE"
+            }
+          }
+        },
+        "WORKGROUP_DOCUMENT_REVISION": {
+          "CREATE": {
+            "AUTHOR": {
+              "SENTENCE": "A version of the file {resourceName} has been added in the workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.UPLOAD_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "A version of the file {resourceName} has been added in the workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.UPLOAD_REVISION"
+            }
+          },
+          "DELETE": {
+            "AUTHOR": {
+              "SENTENCE": "The version of the file {resourceName} had been removed from the workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "The version of the file {resourceName} had been removed from the workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            }
+          },
+          "COPY_FROM_SHARED_SPACE": {
+            "AUTHOR": {
+              "SENTENCE": "The document was restored with the version {resourceName}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.RESTORE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "The document was restored with the version {resourceName}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.RESTORE_REVISION"
+            }
+          },
+          "DOWNLOAD": {
+            "AUTHOR": {
+              "SENTENCE": "You have downloaded the version : {resourceName} from the Workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DOWNLOAD_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "{authorName} has downloaded the version : {resourceName} from the Workgroup {resourceNameVarious}.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DOWNLOAD_REVISION"
+            }
+          },
+          "EXPIRATION": {
+            "AUTHOR": {
+              "SENTENCE": "The version of the file {resourceName} had been removed from the workgroup {resourceNameVarious} since the file has expired.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
+            },
+            "VIEWER": {
+              "SENTENCE": "{authorName}'s version of the file {resourceName} had been removed from the workgroup {resourceNameVarious} since the file has expired.",
+              "ACTION": "@:AUDIT.FILTERS_SELECT.ACTION.DELETE_REVISION"
             }
           }
         },
