@@ -20,6 +20,11 @@ export interface ActivityLog {
   uuid: string;
   authUser: User;
   resourceUuid: string;
+  workGroup?: {
+    uuid: string;
+    name: string;
+    creationDate: string | number | Date;
+  };
   action: string;
   creationDate: string | number | Date;
   actor: {

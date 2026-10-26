@@ -1672,8 +1672,6 @@
         "GROUP_FILTER": "Group filter",
         "WORKSPACE_FILTER": "Workspace filters",
         "RESET_PASSWORD": "Password resets",
-        "USER_PREFERENCE": "User preferences",
-        "SAFE_DETAIL": "Safe details",
         "PUBLIC_KEY": "Public keys",
         "SHARED_SPACE_NODE": "Shared space nodes",
         "MAIL_ATTACHMENT": "Mail attachments",

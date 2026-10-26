@@ -1663,8 +1663,6 @@
         "GROUP_FILTER": "Фильтры рабочей группы",
         "WORKSPACE_FILTER": "Фильтры рабочей области",
         "RESET_PASSWORD": "Сброс пароля",
-        "USER_PREFERENCE": "Настройки пользователя",
-        "SAFE_DETAIL": "Безопасные данные",
         "PUBLIC_KEY": "Открытые ключи",
         "SHARED_SPACE_NODE": "Узлы общего пространства",
         "MAIL_ATTACHMENT": "Почтовые вложения",

@@ -1666,8 +1666,6 @@
         "GROUP_FILTER": "Bộ lọc nhóm làm việc",
         "WORKSPACE_FILTER": "Bộ lọc không gian làm việc",
         "RESET_PASSWORD": "Đặt lại mật khẩu",
-        "USER_PREFERENCE": "Tùy chọn người dùng",
-        "SAFE_DETAIL": "Chi tiết an toàn",
         "PUBLIC_KEY": "Khóa công khai",
         "SHARED_SPACE_NODE": "Nhóm làm việc (ghi chép cũ)",
         "MAIL_ATTACHMENT": "Tệp đính kèm thư",

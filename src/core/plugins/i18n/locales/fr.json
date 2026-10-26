@@ -1668,8 +1668,6 @@
         "GROUP_FILTER": "Filtres de groupes de travail",
         "WORKSPACE_FILTER": " Filtres d’espace de travail ",
         "RESET_PASSWORD": " Réinitialisation du mot de passe ",
-        "USER_PREFERENCE": " Préférences de l'utilisateur",
-        "SAFE_DETAIL": "Détail d'un coffre",
         "PUBLIC_KEY": " Clés publiques ",
         "SHARED_SPACE_NODE": "Nœuds d'espace partagé ",
         "MAIL_ATTACHMENT": " Pièces jointes ",
