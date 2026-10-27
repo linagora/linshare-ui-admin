@@ -55,7 +55,7 @@ import SharedSpaceRoleSelect from './shared-space-role-select.vue';
 import User from '@/modules/user/types/User';
 import SharedSpaceRole from '../types/SharedSpaceRole';
 import SharedSpace, { SHARED_SPACE_TYPE } from '../types/SharedSpace';
-import SharedSpaceMember from '../types/SharedSpaceMember';
+import type { SharedSpaceMember } from '../types/SharedSpaceMember';
 import UserSelect, { UserSelectOption } from '@/core/components/user-select.vue';
 
 interface Props {
@@ -116,7 +116,7 @@ function onDeselect(deselectedUser: UserSelectOption) {
 }
 
 function transform(user: User): SharedSpaceMember {
-  const payload: SharedSpaceMember = {
+  const member: SharedSpaceMember = {
     uuid: '',
     role: {
       name: selectedRole.name,
@@ -137,14 +137,14 @@ function transform(user: User): SharedSpaceMember {
   };
 
   if (props.sharedSpace.nodeType === SHARED_SPACE_TYPE.WORKSPACE) {
-    payload.nestedRole = {
+    member.nestedRole = {
       name: nestedRole.name,
       type: nestedRole.type,
       uuid: nestedRole.uuid,
     };
   }
 
-  return payload;
+  return member;
 }
 
 function reset() {

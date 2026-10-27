@@ -29,8 +29,8 @@ async function getSharedSpaceMembers(
   return api.get(`shared_spaces/${uuid}/members`, { params: options });
 }
 
-async function getSharedSpaceRoles(nodeType?: SHARED_SPACE_TYPE): Promise<SharedSpaceRole[]> {
-  return api.get('shared_space_roles', { params: { nodeType } });
+async function getSharedSpaceRoles(sharedSpaceType?: SHARED_SPACE_TYPE): Promise<SharedSpaceRole[]> {
+  return api.get('shared_space_roles', { params: { sharedSpaceType } });
 }
 
 async function updateSharedSpace(payload: SharedSpace): Promise<SharedSpace> {
