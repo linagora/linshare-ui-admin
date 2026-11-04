@@ -4,14 +4,14 @@ import Filters from '@/core/types/Filters';
 export interface SharedSpaceListFilters extends Filters {
   name?: string;
   account?: string;
-  nodeType?: string;
+  sharedSpaceType?: string;
   domains?: string;
 }
 
 export interface SharedSpaceListParameters {
   name?: string;
   account?: string;
-  nodeType?: string;
+  sharedSpaceType?: string;
   domains?: string;
   page?: number;
   size?: number;

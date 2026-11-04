@@ -1,14 +1,20 @@
-import SharedSpace, { SHARED_SPACE_TYPE } from './SharedSpace';
+import { SHARED_SPACE_TYPE } from './SharedSpace';
 import SharedSpaceAccount from './SharedSpaceAccount';
 import SharedSpaceRole from './SharedSpaceRole';
 import { SORT_ORDER } from '@/core/types/Sort';
 import Filters from '@/core/types/Filters';
 
+export interface SharedSpaceMemberNode {
+  uuid?: string;
+  name?: string;
+  sharedSpaceType?: SHARED_SPACE_TYPE;
+}
+
 export interface SharedSpaceMember {
   uuid: string;
   type?: SHARED_SPACE_TYPE;
   nested?: boolean;
-  node: Partial<SharedSpace>;
+  node: SharedSpaceMemberNode;
   nestedRole?: Omit<SharedSpaceRole, 'enabled'>;
   role: Omit<SharedSpaceRole, 'enabled'>;
   account: SharedSpaceAccount;

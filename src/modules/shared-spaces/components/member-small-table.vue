@@ -29,7 +29,7 @@
             </div>
             <div class="info-block">
               <a-tag color="green">{{ `${$t(`SHARED_SPACES.ROLE.${member.role.name}`)}` }} </a-tag>
-              <a-tag v-if="member.nestedRole?.name && member.node.nodeType === 'WORK_SPACE'" color="cyan">
+              <a-tag v-if="member.nestedRole?.name && member.node.sharedSpaceType === 'WORK_SPACE'" color="cyan">
                 {{
                   `${$t('SHARED_SPACES.MEMBERS.DEFAULT_ROLE_TAG_PREFIX')} ${$t(
                     `SHARED_SPACES.ROLE.${member.nestedRole?.name}`

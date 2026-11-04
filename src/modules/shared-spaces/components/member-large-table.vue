@@ -112,7 +112,7 @@ function onMemberUpdate(updated: SharedSpaceMember) {
         <a-tag color="green">
           {{ `${$t(`SHARED_SPACES.ROLE.${text}`)}` }}
         </a-tag>
-        <a-tag v-if="record.nestedRole?.name && record.node.nodeType === 'WORK_SPACE'" color="cyan">
+        <a-tag v-if="record.nestedRole?.name && record.node.sharedSpaceType === 'WORK_SPACE'" color="cyan">
           <a-tooltip>
             <template #title>
               {{ $t('SHARED_SPACES.MEMBERS.DEFAULT_ROLE_TAG_TOOLTIP') }}
@@ -124,7 +124,7 @@ function onMemberUpdate(updated: SharedSpaceMember) {
             }}
           </a-tooltip>
         </a-tag>
-        <a-tag v-else-if="!record.nestedRole?.name && record.node.nodeType === 'WORK_SPACE'" color="cyan">
+        <a-tag v-else-if="!record.nestedRole?.name && record.node.sharedSpaceType === 'WORK_SPACE'" color="cyan">
           <a-tooltip>
             <template #title>
               {{ $t('SHARED_SPACES.MEMBERS.DEFAULT_ROLE_TAG_TOOLTIP') }}

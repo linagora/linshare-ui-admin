@@ -95,7 +95,7 @@ watchEffect(() => {
     </template>
     <a-form :label-col="{ span: 24 }" :wrapper-col="{ span: 24 }">
       <a-form-item :label="$t('GENERAL.ROLE')">
-        <SharedSpaceRoleSelect :type="member.node.nodeType" :uuid="role.uuid" @change="setRole" />
+        <SharedSpaceRoleSelect :type="member.node.sharedSpaceType" :uuid="role.uuid" @change="setRole" />
       </a-form-item>
 
       <a-form-item v-if="nestedRole.uuid" :label="$t('SHARED_SPACES.MEMBERS.DEFAULT_WORKGROUP_ROLE')">

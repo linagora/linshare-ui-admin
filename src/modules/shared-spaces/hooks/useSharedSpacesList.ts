@@ -39,7 +39,7 @@ type UsableSharedSpacesList = {
 
 export default function useSharedSpacesList(): UsableSharedSpacesList {
   async function populateParentWorkspaces(list: SharedSpace[]): Promise<void> {
-    const workspaces = list.filter((sharedSpace) => sharedSpace.nodeType === 'WORK_SPACE');
+    const workspaces = list.filter((sharedSpace) => sharedSpace.sharedSpaceType === 'WORK_SPACE');
 
     for (let index = 0; index < list.length; index++) {
       const sharedSpace = list[index];
@@ -91,7 +91,7 @@ export default function useSharedSpacesList(): UsableSharedSpacesList {
     parameters.account = filters.value.account;
     parameters.domains = filters.value.domains;
     parameters.name = filters.value.name;
-    parameters.nodeType = filters.value.nodeType;
+    parameters.sharedSpaceType = filters.value.sharedSpaceType;
     parameters.sortField = sorter.field;
     parameters.sortOrder = sorter.order;
     await updateSharedSpacesList(parameters);

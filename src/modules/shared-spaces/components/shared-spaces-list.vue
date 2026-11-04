@@ -33,8 +33,8 @@ const columns = computed(() => [
   },
   {
     align: 'center',
-    dataIndex: 'nodeType',
-    key: 'nodeType',
+    dataIndex: 'sharedSpaceType',
+    key: 'sharedSpaceType',
     title: t('SHARED_SPACES.MANAGE_SHARED_SPACES.COLUMNS.TYPE'),
     width: 200,
   },
@@ -62,7 +62,7 @@ onMounted(handleTableChange);
         <router-link :to="{ name: MY_SHARED_SPACES_ROUTE_NAMES.SHARE_SPACES_DETAIL, params: { id: record.uuid } }">
           <div class="shared-space">
             <div class="icon">
-              <WorkgroupIcon v-if="record.nodeType === SHARED_SPACE_TYPE.WORKGROUP" />
+              <WorkgroupIcon v-if="record.sharedSpaceType === SHARED_SPACE_TYPE.WORKGROUP" />
               <WorkspaceIcon v-else />
             </div>
             <div class="info">
@@ -73,7 +73,7 @@ onMounted(handleTableChange);
         </router-link>
       </template>
 
-      <template v-else-if="column.key === 'nodeType'">
+      <template v-else-if="column.key === 'sharedSpaceType'">
         <a-tag class="node-type">
           {{ $t(`SHARED_SPACES.NODE_TYPE.${text}`) }}
         </a-tag>

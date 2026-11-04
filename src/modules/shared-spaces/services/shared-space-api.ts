@@ -7,7 +7,7 @@ import type { PaginatedList } from '@/core/types/PaginatedList';
 
 export interface ListSharedSpaceOptions {
   account?: string;
-  nodeType?: string;
+  sharedSpaceType?: string;
   page?: number;
   size?: number;
   sortField?: string;

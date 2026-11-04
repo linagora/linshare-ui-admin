@@ -10,7 +10,7 @@ export default interface SharedSpace {
   parentName?: string;
   creationDate?: number;
   modificationDate?: number;
-  nodeType?: SHARED_SPACE_TYPE;
+  sharedSpaceType?: SHARED_SPACE_TYPE;
   author?: {
     name: string;
     mail: string;

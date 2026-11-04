@@ -30,11 +30,15 @@
         <UserSelect :disable-checker="disableCurrentMember" @select="onSelect" @deselect="onDeselect" />
       </a-form-item>
       <a-form-item :label="$t('GENERAL.ROLE')">
-        <SharedSpaceRoleSelect :type="sharedSpace.nodeType" :uuid="selectedRole.uuid" @change="setSelectedRole" />
+        <SharedSpaceRoleSelect
+          :type="sharedSpace.sharedSpaceType"
+          :uuid="selectedRole.uuid"
+          @change="setSelectedRole"
+        />
       </a-form-item>
 
       <a-form-item
-        v-if="sharedSpace.nodeType === SHARED_SPACE_TYPE.WORKSPACE"
+        v-if="sharedSpace.sharedSpaceType === SHARED_SPACE_TYPE.WORKSPACE"
         :label="$t('SHARED_SPACES.MEMBERS.DEFAULT_WORKGROUP_ROLE')"
       >
         <SharedSpaceRoleSelect :type="SHARED_SPACE_TYPE.WORKGROUP" :uuid="nestedRole.uuid" @change="setNestedRole" />
@@ -70,7 +74,7 @@ const sharedSpacesStore = useSharedSpacesStore();
 const { t } = useI18n();
 
 const selectedRole = reactive<SharedSpaceRole>({
-  ...sharedSpacesStore.getRolesByType(props.sharedSpace.nodeType)[0],
+  ...sharedSpacesStore.getRolesByType(props.sharedSpace.sharedSpaceType)[0],
 });
 const nestedRole = reactive<SharedSpaceRole>({
   ...sharedSpacesStore.getRolesByType(SHARED_SPACE_TYPE.WORKGROUP)[0],
@@ -132,11 +136,11 @@ function transform(user: User): SharedSpaceMember {
     node: {
       uuid: props.sharedSpace.uuid,
       name: props.sharedSpace.name,
-      nodeType: props.sharedSpace.nodeType,
+      sharedSpaceType: props.sharedSpace.sharedSpaceType,
     },
   };
 
-  if (props.sharedSpace.nodeType === SHARED_SPACE_TYPE.WORKSPACE) {
+  if (props.sharedSpace.sharedSpaceType === SHARED_SPACE_TYPE.WORKSPACE) {
     member.nestedRole = {
       name: nestedRole.name,
       type: nestedRole.type,

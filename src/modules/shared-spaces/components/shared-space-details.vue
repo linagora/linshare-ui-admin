@@ -10,7 +10,7 @@
       @confirm="deleteSpace(sharedSpace)"
     >
       <a-button :loading="deleting">
-        {{ $t(`SHARED_SPACES.DELETE_${sharedSpace.nodeType}`) }}
+        {{ $t(`SHARED_SPACES.DELETE_${sharedSpace.sharedSpaceType}`) }}
       </a-button>
     </a-popconfirm>
   </div>
@@ -48,13 +48,13 @@
           </div>
         </div>
 
-        <div v-if="sharedSpace.nodeType" class="info-block">
+        <div v-if="sharedSpace.sharedSpaceType" class="info-block">
           <div class="title">
             {{ $t('SHARED_SPACES.TOKEN_INPUT.TYPE') }}
           </div>
 
           <div class="value">
-            {{ $t(`SHARED_SPACES.NODE_TYPE.${sharedSpace.nodeType}`) }}
+            {{ $t(`SHARED_SPACES.NODE_TYPE.${sharedSpace.sharedSpaceType}`) }}
           </div>
         </div>
 
@@ -130,7 +130,7 @@ import { APIError } from '@/core/types/APIError';
 import SharedSpace, { EMPTY_SHARED_SPACE } from '../types/SharedSpace';
 import { useI18n } from 'vue-i18n';
 import { useDomainStore } from '@/modules/domain/store';
-import { EMPTY_DOMAIN_NODE } from '@/modules/domain/types/DomainTreeNode';
+import DomainTreeNode, { EMPTY_DOMAIN_NODE } from '@/modules/domain/types/DomainTreeNode';
 import { ADMINISTRATIONS_TEMPLATES_ROUTE_NAMES } from '@/modules/administration/router';
 import { MY_SHARED_SPACES_ROUTE_NAMES } from '@/modules/shared-spaces/router/index';
 
@@ -149,7 +149,7 @@ const deleting = ref(false);
 const router = useRouter();
 const sharedSpace = reactive<SharedSpace>({ ...EMPTY_SHARED_SPACE });
 const parentSpace = reactive<SharedSpace>({ ...EMPTY_SHARED_SPACE });
-const sharedSpaceDomain = reactive<SharedSpace>({ ...EMPTY_DOMAIN_NODE });
+const sharedSpaceDomain = reactive<DomainTreeNode>({ ...EMPTY_DOMAIN_NODE });
 const formState = reactive<SharedSpaceForm>({
   name: '',
   description: '',

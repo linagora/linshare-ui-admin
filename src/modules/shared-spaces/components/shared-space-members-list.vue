@@ -80,7 +80,7 @@ const filterOptions = [
   },
 ];
 
-if (props.sharedSpace.nodeType === 'WORK_SPACE') {
+if (props.sharedSpace.sharedSpaceType === 'WORK_SPACE') {
   filterOptions[1].options?.push(
     {
       value: 'WORK_SPACE_ADMIN',

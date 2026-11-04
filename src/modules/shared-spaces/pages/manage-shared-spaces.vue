@@ -86,7 +86,7 @@ const filterOptions = [
     asyncAutocomplete: searchForAccounts,
   },
   {
-    key: 'nodeType',
+    key: 'sharedSpaceType',
     displayKey: computed(() => t('SHARED_SPACES.TOKEN_INPUT.TYPE', locale.value)),
     options: [
       {
