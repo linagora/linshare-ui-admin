@@ -1,7 +1,7 @@
 {
   "name": "linshare-ui-admin",
   "description": "Admin interface for linshare",
-  "version": "6.5.6-SNAPSHOT",
+  "version": "7.0.0-SNAPSHOT",
   "keywords": [
     "linshare",
     "linagora"
