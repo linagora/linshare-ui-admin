@@ -13,6 +13,7 @@ const i18n = createI18n({
   escapeParameter: true,
   datetimeFormats,
   locale,
+  fallbackLocale: 'en',
   messages,
 });
 

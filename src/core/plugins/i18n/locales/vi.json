@@ -2673,7 +2673,7 @@
               "ACTION": "@:FILTERS_SELECT.ACTION.FAILURE"
             },
             "VIEWER": {
-              "SENTENCE": "{{authorName}} đã cố gắng đặt lại mật khẩu.",
+              "SENTENCE": "{authorName} đã cố gắng đặt lại mật khẩu.",
               "ACTION": "@:FILTERS_SELECT.ACTION.FAILURE"
             }
           },
@@ -2683,7 +2683,7 @@
               "ACTION": "@:FILTERS_SELECT.ACTION.SUCCESS"
             },
             "VIEWER": {
-              "SENTENCE": "{{authorName}} đã đặt lại mật khẩu thành công.",
+              "SENTENCE": "{authorName} đã đặt lại mật khẩu thành công.",
               "ACTION": "@:FILTERS_SELECT.ACTION.SUCCESS"
             }
           }
