@@ -14,8 +14,8 @@ export const useSharedSpacesStore = defineStore('sharedSpacesStore', {
   getters: {
     getRolesByType:
       (state) =>
-      (type: SHARED_SPACE_TYPE): SharedSpaceRole[] =>
-        state.roles.filter((role) => role.type === type),
+      (sharedSpaceType: SHARED_SPACE_TYPE): SharedSpaceRole[] =>
+        state.roles.filter((role) => role.sharedSpaceType === sharedSpaceType),
   },
   actions: {
     async fetchRoles() {

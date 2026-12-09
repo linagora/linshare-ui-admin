@@ -20,7 +20,7 @@ import { ADMINISTRATIONS_TEMPLATES_ROUTE_NAMES } from '@/modules/administration/
 import { useRouter } from 'vue-router';
 import MyUsers from '@/core/components/icons/my-users.vue';
 import MyTechnicalAccount from '@/core/components/icons/my-technical-account.vue';
-import MyDrive from '@/core/components/icons/my-drive.vue';
+import SharedSpace from '@/core/components/icons/sharedspace.vue';
 import MyContact from '@/core/components/icons/my-contact.vue';
 import InconsistentUsers from '@/core/components/icons/inconsistent-users.vue';
 import LoggersIcon from '@/core/components/icons/loggers-icon.vue';
@@ -64,9 +64,9 @@ export default defineComponent({
           visible: isSuperAdmin.value,
         },
         {
-          name: t('ADMINISTRATION.NAVIGATOR.MY_DRIVE'),
-          subTitle: t('ADMINISTRATION.NAVIGATOR.MY_DRIVE_SUBTITLE'),
-          icon: MyDrive,
+          name: t('ADMINISTRATION.NAVIGATOR.SHAREDSPACE'),
+          subTitle: t('ADMINISTRATION.NAVIGATOR.SHAREDSPACE_SUBTITLE'),
+          icon: SharedSpace,
           to: () => {
             router.push({ name: ADMINISTRATIONS_TEMPLATES_ROUTE_NAMES.MY_SHARED_SPACES_ROUTE_NAMES.SHARE_SPACES_LIST });
           },

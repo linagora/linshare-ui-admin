@@ -133,7 +133,7 @@ const mailContentLangsByPage = computed(() => {
   return mailContentLangsBySearch.value.slice(firstIndex, lastIndex);
 });
 const mailContentLangsBySearch = computed(() => {
-  return mailContentLangs.value.filter((item) => {
+  return mailContentLangs.value?.filter((item) => {
     return (
       item.legend.includes(search.legend) &&
       item.mailContent.includes(search.mailContent) &&

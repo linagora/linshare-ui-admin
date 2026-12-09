@@ -122,9 +122,9 @@ function onDeselect(deselectedUser: UserSelectOption) {
 function transform(user: User): SharedSpaceMember {
   const member: SharedSpaceMember = {
     uuid: '',
+    sharedSpaceType: props.sharedSpace.sharedSpaceType,
     role: {
       name: selectedRole.name,
-      type: selectedRole.type,
       uuid: selectedRole.uuid,
     },
     account: {
@@ -143,7 +143,6 @@ function transform(user: User): SharedSpaceMember {
   if (props.sharedSpace.sharedSpaceType === SHARED_SPACE_TYPE.WORKSPACE) {
     member.nestedRole = {
       name: nestedRole.name,
-      type: nestedRole.type,
       uuid: nestedRole.uuid,
     };
   }

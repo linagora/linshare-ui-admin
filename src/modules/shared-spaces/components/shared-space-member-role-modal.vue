@@ -20,7 +20,7 @@ const emit = defineEmits(['roleUpdated', 'cancel']);
 const props = defineProps<Props>();
 const role = reactive<SharedSpaceRole>({ ...props.member.role });
 const nestedRole = reactive<SharedSpaceRole | Record<string, never>>(
-  props.member.nestedRole ? { ...props.member.nestedRole } : {}
+  props.member.nestedRole ? ({ ...props.member.nestedRole } as SharedSpaceRole) : {}
 );
 const force = ref(false);
 const saving = ref(false);
@@ -34,9 +34,9 @@ async function saveMemberRole() {
   try {
     const payload: SharedSpaceMember = {
       ...props.member,
+      sharedSpaceType: props.member.node.sharedSpaceType ?? props.member.sharedSpaceType,
       role: {
         name: role.name,
-        type: role.type,
         uuid: role.uuid,
       },
     };
@@ -44,7 +44,6 @@ async function saveMemberRole() {
     if (nestedRole.uuid) {
       payload.nestedRole = {
         name: nestedRole.name,
-        type: nestedRole.type,
         uuid: nestedRole.uuid,
       };
     }

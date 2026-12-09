@@ -1,4 +1,4 @@
-import { SHARED_SPACE_TYPE } from './SharedSpace';
+import SharedSpace, { SHARED_SPACE_TYPE } from './SharedSpace';
 import SharedSpaceAccount from './SharedSpaceAccount';
 import SharedSpaceRole from './SharedSpaceRole';
 import { SORT_ORDER } from '@/core/types/Sort';
@@ -9,14 +9,14 @@ export interface SharedSpaceMemberNode {
   name?: string;
   sharedSpaceType?: SHARED_SPACE_TYPE;
 }
+export type SharedSpaceMemberRole = Pick<SharedSpaceRole, 'name' | 'uuid'>;
 
 export interface SharedSpaceMember {
   uuid: string;
-  type?: SHARED_SPACE_TYPE;
-  nested?: boolean;
-  node: SharedSpaceMemberNode;
-  nestedRole?: Omit<SharedSpaceRole, 'enabled'>;
-  role: Omit<SharedSpaceRole, 'enabled'>;
+  sharedSpaceType: SHARED_SPACE_TYPE;
+  node: Partial<SharedSpace>;
+  nestedRole?: SharedSpaceMemberRole;
+  role: SharedSpaceMemberRole;
   account: SharedSpaceAccount;
   creationDate?: number;
   modificationDate?: number;
@@ -24,7 +24,6 @@ export interface SharedSpaceMember {
 
 export interface SharedSpaceMembersListParameter {
   pattern?: string;
-  type?: string;
   roles?: string;
   accountUuid?: string;
   page?: number;
@@ -42,10 +41,10 @@ export interface MemberListFilters extends Filters {
 
 export const EMPTY_SHARED_SPACE_MEMBER: SharedSpaceMember = {
   uuid: '',
+  sharedSpaceType: SHARED_SPACE_TYPE.WORKGROUP,
   node: {},
   role: {
     name: '',
-    type: 'WORK_GROUP',
     uuid: '',
   },
   account: {

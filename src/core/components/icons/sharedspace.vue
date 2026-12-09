@@ -2,7 +2,7 @@
 import { defineComponent } from 'vue';
 
 export default defineComponent({
-  name: 'MyDrive',
+  name: 'SharedSpace',
   props: {
     width: {
       type: String,
