@@ -3,7 +3,7 @@ export type ResourceType =
   | 'DOCUMENT_ENTRY'
   | 'GUEST'
   | 'WORK_SPACE'
-  | 'WORKSPACE_MEMBER'
+  | 'WORK_SPACE_MEMBER'
   | 'WORK_GROUP'
   | 'WORKGROUP_MEMBER'
   | 'WORKGROUP_FOLDER'
