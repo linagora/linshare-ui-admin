@@ -389,6 +389,7 @@
       "MEMBERS": "Members",
       "TAB_TITLE": "Members list",
       "CONFIRM_DELETE": "Are you sure you want to remove this member from shared space?",
+      "CONFIRM_DELETE_FROM_WORKSPACE": "Remove this member from the workspace? This will also remove them from all workgroups in this workspace, including any they were added to directly.",
       "FILTER_PLACEHOLDER": "Search or filter shared space members",
       "ADD_NEW": "Add member",
       "NEW": "New members",

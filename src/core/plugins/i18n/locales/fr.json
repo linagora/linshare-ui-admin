@@ -388,6 +388,7 @@
       "MEMBERS": "Membres",
       "TAB_TITLE": "Liste des membres",
       "CONFIRM_DELETE": "Êtes-vous sûr de vouloir supprimer ce membre de l'espace partagé ?",
+      "CONFIRM_DELETE_FROM_WORKSPACE": "Retirer ce membre de l’espace de travail ? Il sera aussi retiré de tous les groupes de travail de cet espace, même s’il y a été ajouté directement.",
       "FILTER_PLACEHOLDER": "Rechercher ou filtrer les membres de l'espace partagé",
       "ADD_NEW": "Ajouter un membre",
       "NEW": "Nouveaux membres",

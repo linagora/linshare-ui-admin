@@ -66,7 +66,7 @@
                 </template>
               </a-button>
               <a-popconfirm
-                :title="$t('SHARED_SPACES.MEMBERS.CONFIRM_DELETE')"
+                :title="memberRemovalConfirmation"
                 :ok-text="$t('GENERAL.YES')"
                 :cancel-text="$t('GENERAL.NO')"
                 placement="top"
@@ -114,6 +114,7 @@ import { removeSharedSpaceMember } from '../services/shared-space-api';
 
 const props = defineProps<{
   data: SharedSpaceMember[];
+  memberRemovalConfirmation: string;
 }>();
 const currentMember = reactive<SharedSpaceMember>({ ...EMPTY_SHARED_SPACE_MEMBER });
 const showingRoleModal = ref(false);

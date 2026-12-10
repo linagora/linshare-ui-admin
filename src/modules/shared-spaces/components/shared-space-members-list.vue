@@ -4,7 +4,7 @@ import { PlusCircleOutlined } from '@ant-design/icons-vue';
 import SharedSpaceMembersAddModal from './shared-space-members-add-modal.vue';
 import TokenInput, { TokenSubmitPayload } from '@/core/components/token-input.vue';
 import { useI18n } from 'vue-i18n';
-import SharedSpace from '../types/SharedSpace';
+import SharedSpace, { SHARED_SPACE_TYPE } from '../types/SharedSpace';
 import { MemberListFilters } from '../types/SharedSpaceMember';
 import ThePagination from '@/core/components/the-pagination.vue';
 import AccountAutocompleteItem from '@/modules/user/components/account-autocomplete-item.vue';
@@ -19,6 +19,12 @@ const props = defineProps<{ sharedSpace: SharedSpace }>();
 const { locale, t } = useI18n();
 const showingAddModal = ref(false);
 const isLargeScreen = useMediaQuery(LARGE_SCREEN_BREAK_POINT);
+const isWorkspace = computed(() => props.sharedSpace.sharedSpaceType === SHARED_SPACE_TYPE.WORKSPACE);
+const memberRemovalConfirmation = computed(() =>
+  isWorkspace.value
+    ? t('SHARED_SPACES.MEMBERS.CONFIRM_DELETE_FROM_WORKSPACE')
+    : t('SHARED_SPACES.MEMBERS.CONFIRM_DELETE')
+);
 const { list, pagination, handleTableChange, filters, sorter } = useSharedSpaceMemeberList();
 
 const searchForAccounts = async function (mail: string) {
@@ -80,7 +86,7 @@ const filterOptions = [
   },
 ];
 
-if (props.sharedSpace.sharedSpaceType === 'WORK_SPACE') {
+if (isWorkspace.value) {
   filterOptions[1].options?.push(
     {
       value: 'WORK_SPACE_ADMIN',
@@ -159,8 +165,8 @@ watch(
     :placeholder="$t('USERS.TOKEN_INPUT.PLACEHOLDER')"
     @submit="handleSubmit"
   />
-  <MemberLargeTable v-if="isLargeScreen" :data="list" />
-  <MemberSmallTable v-else :data="list" />
+  <MemberLargeTable v-if="isLargeScreen" :data="list" :member-removal-confirmation="memberRemovalConfirmation" />
+  <MemberSmallTable v-else :data="list" :member-removal-confirmation="memberRemovalConfirmation" />
   <ThePagination
     v-model="pagination"
     class="shared-spaces-list__pagination"

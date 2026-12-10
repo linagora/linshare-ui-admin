@@ -19,6 +19,7 @@ const { handleTableChange } = useSharedSpaceMemberList();
 
 const props = defineProps<{
   data: SharedSpaceMember[];
+  memberRemovalConfirmation: string;
 }>();
 const columns = computed(() => [
   {
@@ -148,7 +149,7 @@ function onMemberUpdate(updated: SharedSpaceMember) {
           </template>
         </a-button>
         <a-popconfirm
-          :title="$t('SHARED_SPACES.MEMBERS.CONFIRM_DELETE')"
+          :title="memberRemovalConfirmation"
           :ok-text="$t('GENERAL.YES')"
           :cancel-text="$t('GENERAL.NO')"
           placement="top"

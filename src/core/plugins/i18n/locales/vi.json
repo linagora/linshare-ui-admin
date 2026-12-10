@@ -388,6 +388,7 @@
       "MEMBERS": "Các thành viên",
       "TAB_TITLE": "Danh sách thành viên",
       "CONFIRM_DELETE": "Bạn có chắc chắn muốn xóa thành viên này khỏi không gian dùng chung không?",
+      "CONFIRM_DELETE_FROM_WORKSPACE": "Xóa thành viên này khỏi không gian làm việc? Thành viên này cũng sẽ bị xóa khỏi tất cả các nhóm làm việc trong không gian này, kể cả những nhóm mà họ được thêm trực tiếp.",
       "FILTER_PLACEHOLDER": "Tìm kiếm hoặc lọc các thành viên không gian được chia sẻ",
       "ADD_NEW": "Thêm thành viên",
       "NEW": "Thành viên mới",
