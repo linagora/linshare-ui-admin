@@ -23,8 +23,10 @@
           ></a-textarea>
         </a-form-item>
         <a-form-item class="ls-form-title" v-bind="validateInfos.public" :label="$t('CONTACT_LIST.VISIBILITY')">
-          <a-checkbox v-model:checked="activeContactListForm.public"> </a-checkbox>
-          <span>{{ activeContactListForm.public ? $t('GENERAL.PUBLIC') : $t('GENERAL.PRIVATE') }}</span>
+          <a-radio-group v-model:value="activeContactListForm.public" :disabled="!editable">
+            <a-radio :value="false">{{ $t('GENERAL.PRIVATE') }}</a-radio>
+            <a-radio :value="true">{{ $t('GENERAL.PUBLIC') }}</a-radio>
+          </a-radio-group>
         </a-form-item>
       </div>
 
